@@ -1,0 +1,114 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9810
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.householdownaccountproductiontracking.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9810")
+  (:iri-base "https://itonami.cloud/ns/household-own-account-production-tracking#")
+
+  (class :household-own-account-production-tracking/HouseholdProductionUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:household-own-account-production-tracking/DomainGovernedArtifact])
+    (:primary-key :household-own-account-production-tracking/entityId)
+    (:required [:household-own-account-production-tracking/entityId :household-own-account-production-tracking/householdName :household-own-account-production-tracking/regionCode :household-own-account-production-tracking/registrationDate :household-own-account-production-tracking/isActive])
+    (:invariant "A TrackingPhase cannot advance to completed status while any unresolved GovernanceHold exists on that phase.")
+    (:meaning "Enforces governance invariants on household production tracking — raises hard holds when data completeness or validation criteria are not me"))
+
+  (class :household-own-account-production-tracking/ProductionActivity
+    (:extends [:kotoba/Resource])
+    (:implements [:household-own-account-production-tracking/DomainGovernedArtifact])
+    (:primary-key :household-own-account-production-tracking/entityId)
+    (:required [:household-own-account-production-tracking/entityId :household-own-account-production-tracking/activityType :household-own-account-production-tracking/estimatedOutputVolume :household-own-account-production-tracking/startTimestamp :household-own-account-production-tracking/isSelfConsumed])
+    (:invariant "Every ProductionActivity must have isSelfConsumed set to true, reflecting the ISIC 9810 definition of own-account production.")
+    (:meaning "Advises on production activity classification and estimates output volume based on household context and regional norms."))
+
+  (class :household-own-account-production-tracking/TrackingPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:household-own-account-production-tracking/DomainGovernedArtifact])
+    (:primary-key :household-own-account-production-tracking/entityId)
+    (:required [:household-own-account-production-tracking/entityId :household-own-account-production-tracking/phaseName :household-own-account-production-tracking/phaseOrder :household-own-account-production-tracking/isCompleted :household-own-account-production-tracking/startedAt])
+    (:invariant "Phases must be advanced in strict sequential order; no phase may be completed before its predecessor.")
+    (:meaning "Coordinates the lifecycle of tracking phases (registration → collection → validation → reporting) and triggers governor checks at each trans"))
+
+  (class :household-own-account-production-tracking/GovernanceHold
+    (:extends [:kotoba/Resource])
+    (:implements [:household-own-account-production-tracking/DomainGovernedArtifact])
+    (:primary-key :household-own-account-production-tracking/entityId)
+    (:required [:household-own-account-production-tracking/entityId :household-own-account-production-tracking/holdReason :household-own-account-production-tracking/severity :household-own-account-production-tracking/raisedAt :household-own-account-production-tracking/isResolved])
+    (:invariant "AuditLedgerEntry records are immutable once written; no update or deletion is permitted.")
+    (:meaning "Maintains the append-only, immutable audit trail of all state transitions and governance decisions within the tracking programme."))
+
+  (class :household-own-account-production-tracking/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:household-own-account-production-tracking/DomainGovernedArtifact])
+    (:primary-key :household-own-account-production-tracking/entityId)
+    (:required [:household-own-account-production-tracking/entityId :household-own-account-production-tracking/actionDescription :household-own-account-production-tracking/actorId :household-own-account-production-tracking/occurredAt :household-own-account-production-tracking/isImmutable])
+    (:invariant "No two HouseholdProductionUnit records may share the same entityId.")
+    (:meaning "Resolves and validates household identity for registration, ensuring each household is uniquely identified and not duplicated across the pro"))
+
+  (relation :household-own-account-production-tracking/householdProductionActivities
+    (:from :household-own-account-production-tracking/HouseholdProductionUnit)
+    (:to :household-own-account-production-tracking/ProductionActivity)
+    (:foreign-key :household-own-account-production-tracking/entityId))
+
+  (relation :household-own-account-production-tracking/activityTrackingPhases
+    (:from :household-own-account-production-tracking/ProductionActivity)
+    (:to :household-own-account-production-tracking/TrackingPhase)
+    (:foreign-key :household-own-account-production-tracking/entityId))
+
+  (relation :household-own-account-production-tracking/phaseGovernanceHolds
+    (:from :household-own-account-production-tracking/TrackingPhase)
+    (:to :household-own-account-production-tracking/GovernanceHold)
+    (:foreign-key :household-own-account-production-tracking/entityId))
+
+  (relation :household-own-account-production-tracking/householdAuditEntries
+    (:from :household-own-account-production-tracking/HouseholdProductionUnit)
+    (:to :household-own-account-production-tracking/AuditLedgerEntry)
+    (:foreign-key :household-own-account-production-tracking/entityId))
+
+  (relation :household-own-account-production-tracking/holdAuditTrail
+    (:from :household-own-account-production-tracking/GovernanceHold)
+    (:to :household-own-account-production-tracking/AuditLedgerEntry)
+    (:foreign-key :household-own-account-production-tracking/entityId))
+
+  (action :household-own-account-production-tracking/register-household-production-unit
+    (:target :household-own-account-production-tracking/HouseholdProductionUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new private household into the ISIC 9810 tracking programme with initial metadata."))
+
+  (action :household-own-account-production-tracking/record-production-activity
+    (:target :household-own-account-production-tracking/ProductionActivity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new own-account production activity for a household unit."))
+
+  (action :household-own-account-production-tracking/advance-tracking-phase
+    (:target :household-own-account-production-tracking/TrackingPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Moves a tracking phase to completed status, subject to governance hold checks."))
+
+  (action :household-own-account-production-tracking/raise-governance-hold
+    (:target :household-own-account-production-tracking/GovernanceHold)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a hard hold on a tracking phase that blocks progression until resolved."))
+
+  (action :household-own-account-production-tracking/resolve-governance-hold
+    (:target :household-own-account-production-tracking/GovernanceHold)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a governance hold as resolved, allowing phase progression to continue."))
+
+  (action :household-own-account-production-tracking/append-audit-ledger-entry
+    (:target :household-own-account-production-tracking/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit record documenting a state transition or governance decision."))
+
+)
