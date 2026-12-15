@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-981-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9810",
+  "ontologySha256": "a886d46cdc9c94d34690e61fa5b6a56c3cd28ca4c7db715276af1428b8e85000",
+  "ontologyMetadataSha256": "81ebb102f640acf235487c8958089e8c1532f3f02639a755ed45535817baa715",
+  "sdkTreeSha256": "c7bd178cd9c75ba1a36646eb611eb0aaf5be0f6aca377829ac5024800e539a17",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9e9f54df99b71ac1c89447358173721f4afb83f20b6b9ff307c7f76d8ba617fd"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7d8c5479df50ffc00225745587db881cff1b52ce19eb43f25ae4ada93e52d749"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6fba02124ce09867b79f6c1196335b18221bb38b1b75d31a24693fa264687fb2"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceTrackingPhase.ts",
+      "sha256": "d669856134686ef78972fc2310041346130c4614d2ce5299d1ec9b49cc8df1cd"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "80fc240748f12d42a8f78dbdcd50b91998ef101c12083f9c16f7c6ecec0107a2"
+    },
+    {
+      "path": "sdk/ontology/actions/raiseGovernanceHold.ts",
+      "sha256": "ec91f30f63bcadd3c253b705ca47fcf3b9fd7ca7f4c4ba0be8ef3bfa8e6f883d"
+    },
+    {
+      "path": "sdk/ontology/actions/recordProductionActivity.ts",
+      "sha256": "62ff0faefac6e024682aef6e75bdb32678cee57fa2ab64ead09839a8f7267fbc"
+    },
+    {
+      "path": "sdk/ontology/actions/registerHouseholdProductionUnit.ts",
+      "sha256": "7ad391e6885dd83fdf382c5b59eb440c5038189192caa4cf48f595bbf13b10e3"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveGovernanceHold.ts",
+      "sha256": "0fd2247189dcb8ed8fb0a0840cf6f8a05e9d78304cafadc2dab24c3663464779"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8b4f556eb5080b54da5d57c6e3877dad9eb3e951147b091f83234c66d6778c8f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2714dd7aee3f96f8135bc37514a74cd29539417cbd37a4e102636ef4010b431a"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "318629ba9ca3499d60b39eb33d7707a44522404b95b89d1f590c1a1c210474ba"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceHold.ts",
+      "sha256": "ba570c8eebbcc0b5a76e2bdfd6552626fe278ab742faa060190bd2fd795043c2"
+    },
+    {
+      "path": "sdk/ontology/objects/HouseholdProductionUnit.ts",
+      "sha256": "ba79101aa6ab0d89d87e01d0402420a42824d609d05e9c575bcd7395b12dbc71"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionActivity.ts",
+      "sha256": "2c41f2211984eb2f2ef0a524cb4a6ea58ef593cdeaf2d3fbabdf8be8d6e8ff04"
+    },
+    {
+      "path": "sdk/ontology/objects/TrackingPhase.ts",
+      "sha256": "6c48fb0efa3eaf4b3f86feb51e94faf94b630cbd909912811172c036bb732228"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
